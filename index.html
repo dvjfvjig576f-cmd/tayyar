@@ -1,0 +1,2293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>طيار — منصة التوصيل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EEE6;
+      --border: #E6DFD3;
+      --primary: #C83E2B;
+      --primary-hover: #AD3221;
+      --amber: #D98218;
+      --amber-soft: #FDF5E8;
+      --green: #1F7A4C;
+      --green-soft: #EAF6EF;
+      --red-soft: #FDECE9;
+      --ink: #1E1C1A;
+      --muted: #635C54;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 8px 24px rgba(30, 28, 26, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .sync-pill.live {
+      background: var(--green-soft);
+      border-color: #BDE3CD;
+      color: var(--green);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .user-chip {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .btn {
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .btn-green:hover {
+      filter: brightness(0.94);
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #fff;
+    }
+
+    .btn-amber:hover {
+      filter: brightness(0.95);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-soft);
+    }
+
+    .btn-danger-soft {
+      background: var(--red-soft);
+      color: var(--primary);
+      border: 1px solid #F4C4BC;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .auth-wrapper {
+      max-width: 540px;
+      margin: 28px auto 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .auth-heading {
+      margin-bottom: 18px;
+    }
+
+    .auth-heading h1 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .auth-heading p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    textarea.form-control {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .role-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .role-btn {
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      border: none;
+      transition: 0.18s ease;
+    }
+
+    .role-btn-customer {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .role-btn-customer:hover {
+      background: var(--primary-hover);
+    }
+
+    .role-btn-rider {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .role-btn-rider:hover {
+      filter: brightness(0.95);
+    }
+
+    .admin-box {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .admin-box-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .admin-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .admin-row .form-control {
+      padding: 8px 11px;
+      font-size: 13px;
+    }
+
+    .status-banner {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: var(--amber-soft);
+      border: 1px solid #F2D2A2;
+      margin-bottom: 16px;
+    }
+
+    .status-banner h2 {
+      font-size: 19px;
+      font-weight: 800;
+      color: #9A5B0C;
+      margin-bottom: 6px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .info-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .info-box span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .info-box strong {
+      font-size: 14px;
+    }
+
+    .wallet-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .wallet-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .wallet-balance {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .due-alert {
+      background: var(--red-soft);
+      border: 1px solid #F4C4BC;
+      color: var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .orange-note {
+      background: var(--amber-soft);
+      border: 1px solid #F2D2A2;
+      color: #9A5B0C;
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .wallet-tx-list {
+      margin-top: 10px;
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .wallet-tx-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--surface-soft);
+    }
+
+    .wallet-user-row {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      cursor: pointer;
+    }
+
+    .wallet-user-row:hover {
+      border-color: var(--green);
+    }
+
+    .pay-method-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+
+    .pay-method-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .pay-option-btn {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .pay-option-btn.active {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .menu-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .menu-cat {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber);
+      background: var(--amber-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    .menu-name {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .menu-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .menu-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--surface-soft);
+    }
+
+    .price {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--surface-soft);
+      font-size: 13px;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin: 6px 0;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 17px;
+      font-weight: 800;
+      padding-top: 10px;
+      margin-top: 8px;
+      border-top: 1px solid var(--border);
+      color: var(--primary);
+    }
+
+    .order-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .badge-pending {
+      background: var(--amber-soft);
+      color: #9A5B0C;
+    }
+
+    .badge-active {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .badge-done {
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+
+    .badge-cancelled {
+      background: var(--red-soft);
+      color: var(--primary);
+    }
+
+    .bell-banner {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-soft);
+      border: 1px solid #F2D2A2;
+      color: #9A5B0C;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .platform-due-box {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--red-soft);
+      border: 1px solid #F4C4BC;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .order-control-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .stat-card span {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      display: block;
+    }
+
+    .stat-card strong {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 99;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .empty-msg {
+      color: var(--muted);
+      font-size: 13px;
+      padding: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark">طيار</div>
+        <div>
+          <div class="brand-title">طيار</div>
+          <div class="brand-sub">توصيل سريع لأهل البرمبل وما حولها</div>
+        </div>
+      </div>
+      <div class="header-actions" id="headerActions"></div>
+    </div>
+  </header>
+
+  <main class="container" id="app"></main>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'tayyar_burumbul_state_v3';
+    const ADMIN_CODE_CLEAN = '20132013MN';
+    const DEFAULT_FB_URL = 'https://rtx-burumbul-ae257-default-rtdb.europe-west1.firebasedatabase.app';
+    const FB_NODE_NAME = 'tayyar_burumbul';
+    const ORANGE_WALLET_PHONE = '01287322150';
+    const PLATFORM_SHARE_RATIO = 1 / 3; // الثلث للمنصة، والثلثان للدليفري
+
+    const DEFAULT_MENU = [
+      { id: 'm1', name: 'كشري وسط', category: 'أكل جاهز', price: 35, desc: 'صلصة، دقة، شطة، وبصل مقرمش' },
+      { id: 'm2', name: 'ساندويتش شاورما فراخ', category: 'ساندويتشات', price: 55, desc: 'عيش صاج مع ثومية ومخلل' },
+      { id: 'm3', name: 'مكرونة بشاميل', category: 'أكل جاهز', price: 70, desc: 'طاجن ساخن باللحمة المفرومة' },
+      { id: 'm4', name: 'زجاجة مياه معدنية كبيرة', category: 'مشروبات ومستلزمات', price: 12, desc: 'باردة ومغلفة' }
+    ];
+
+    function calcPlatformShare(deliveryFee) {
+      const fee = Math.max(0, Number(deliveryFee || 0));
+      return Math.round(fee * PLATFORM_SHARE_RATIO);
+    }
+
+    function createDefaultState() {
+      return {
+        currentUser: null,
+        users: [
+          {
+            id: 'admin_main',
+            name: 'محمود نبيل (المدير)',
+            phone: '01000000000',
+            address: 'البرمبل - أطفيح - الجيزة',
+            role: 'admin',
+            approved: true,
+            online: true,
+            balance: 0,
+            pendingTopup: 0,
+            platformDue: 0,
+            transactions: []
+          }
+        ],
+        menu: DEFAULT_MENU,
+        deliveryFee: 30,
+        platformEarnings: 0,
+        orders: [],
+        firebase: {
+          enabled: true,
+          apiKey: '',
+          databaseURL: DEFAULT_FB_URL,
+          projectId: 'rtx-burumbul-ae257',
+          nodeName: FB_NODE_NAME
+        }
+      };
+    }
+
+    let state = loadState();
+    let cart = {};
+    let paymentMethod = 'wallet'; // 'wallet' | 'cash'
+    let adminTab = 'riders';
+    let fbPollTimer = null;
+    let fbConnected = false;
+    let knownPendingOrderIds = new Set();
+    let initializedPendingTracker = false;
+
+    function normalizeUserRecord(u) {
+      return {
+        ...u,
+        balance: Number(u.balance || 0),
+        pendingTopup: Number(u.pendingTopup || 0),
+        platformDue: Number(u.platformDue || 0),
+        transactions: Array.isArray(u.transactions) ? u.transactions : []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const def = createDefaultState();
+        if (!raw) return def;
+        const parsed = JSON.parse(raw);
+        const fb = { ...def.firebase, ...(parsed.firebase || {}) };
+        if (!fb.databaseURL || fb.databaseURL.includes('rtx-burumbul-default-rtdb')) {
+          fb.databaseURL = DEFAULT_FB_URL;
+          fb.enabled = true;
+        }
+        if (!fb.nodeName) {
+          fb.nodeName = FB_NODE_NAME;
+        }
+        const users = Array.isArray(parsed.users) && parsed.users.length
+          ? parsed.users.map(normalizeUserRecord)
+          : def.users;
+
+        return {
+          ...def,
+          ...parsed,
+          users,
+          menu: Array.isArray(parsed.menu) && parsed.menu.length ? parsed.menu : def.menu,
+          orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+          platformEarnings: Number(parsed.platformEarnings || 0),
+          firebase: fb
+        };
+      } catch (e) {
+        return createDefaultState();
+      }
+    }
+
+    function saveLocalState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function normalizeCode(val) {
+      return String(val || '')
+        .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 1632))
+        .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 1776))
+        .replace(/\s+/g, '')
+        .trim()
+        .toUpperCase();
+    }
+
+    function isUserActivelyTyping() {
+      const active = document.activeElement;
+      if (!active) return false;
+      const tag = active.tagName.toLowerCase();
+      return tag === 'input' || tag === 'textarea';
+    }
+
+    function ringBellSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        [880, 1174.66, 880].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.14);
+          gain.gain.setValueAtTime(0.001, now + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.22, now + i * 0.14 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.14 + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.14);
+          osc.stop(now + i * 0.14 + 0.48);
+        });
+        if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+      } catch (_) {}
+    }
+
+    function checkNewPendingOrdersAlert() {
+      const pendingOrders = state.orders.filter(o => o.status === 'pending');
+      const currentIds = new Set(pendingOrders.map(o => o.id));
+
+      if (!initializedPendingTracker) {
+        knownPendingOrderIds = currentIds;
+        initializedPendingTracker = true;
+        return;
+      }
+
+      const newlyArrived = pendingOrders.filter(o => !knownPendingOrderIds.has(o.id));
+      knownPendingOrderIds = currentIds;
+
+      const user = getActiveUserRecord();
+      if (newlyArrived.length > 0 && user && (user.role === 'rider' || user.role === 'admin')) {
+        ringBellSound();
+        showToast(`🔔 وصل طلب جديد (#${newlyArrived[0].id})`);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    function formatMoney(num) {
+      return `${Number(num || 0).toLocaleString('ar-EG')} ج.م`;
+    }
+
+    function copyOrangeNumber() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(ORANGE_WALLET_PHONE).catch(() => {});
+      }
+      showToast(`تم نسخ رقم ماي أورنج: ${ORANGE_WALLET_PHONE}`);
+    }
+
+    function cleanDbUrl(url) {
+      return (url || '').trim().replace(/\/+$/, '');
+    }
+
+    function getNodePath() {
+      const rawNode = (state.firebase.nodeName || FB_NODE_NAME).trim().replace(/^\/+|\/+$/g, '');
+      return rawNode || FB_NODE_NAME;
+    }
+
+    function addWalletTransaction(userRecord, deltaAmount, title) {
+      if (!userRecord) return;
+      userRecord.transactions = Array.isArray(userRecord.transactions) ? userRecord.transactions : [];
+      userRecord.transactions.unshift({
+        id: 'tx_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        delta: Number(deltaAmount),
+        title,
+        time: new Date().toLocaleString('ar-EG')
+      });
+      if (userRecord.transactions.length > 25) {
+        userRecord.transactions.length = 25;
+      }
+    }
+
+    function setPaymentMethod(method) {
+      paymentMethod = method;
+      render();
+    }
+
+    async function pushToFirebase() {
+      if (!state.firebase.enabled) return;
+      const base = cleanDbUrl(state.firebase.databaseURL);
+      if (!base) return;
+      const nodePath = getNodePath();
+      try {
+        const payload = {
+          users: state.users,
+          menu: state.menu,
+          deliveryFee: state.deliveryFee,
+          platformEarnings: state.platformEarnings,
+          orders: state.orders,
+          updatedAt: Date.now()
+        };
+        const res = await fetch(`${base}/${nodePath}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        fbConnected = res.ok;
+        updateSyncBadge();
+      } catch (err) {
+        fbConnected = false;
+        updateSyncBadge();
+      }
+    }
+
+    async function pullFromFirebase(silent = true) {
+      if (!state.firebase.enabled) return;
+      const base = cleanDbUrl(state.firebase.databaseURL);
+      if (!base) return;
+      const nodePath = getNodePath();
+      try {
+        const res = await fetch(`${base}/${nodePath}.json?t=${Date.now()}`);
+        if (!res.ok) {
+          fbConnected = false;
+          updateSyncBadge();
+          return;
+        }
+        fbConnected = true;
+        const data = await res.json();
+        if (!data) {
+          updateSyncBadge();
+          if (!silent) showToast('قاعدة البيانات جاهزة ومتصلة');
+          return;
+        }
+
+        let changed = false;
+        if (Array.isArray(data.users) && data.users.length) {
+          state.users = data.users.map(normalizeUserRecord);
+          changed = true;
+        }
+        if (Array.isArray(data.menu) && data.menu.length) {
+          state.menu = data.menu;
+          changed = true;
+        }
+        if (typeof data.deliveryFee === 'number') {
+          state.deliveryFee = data.deliveryFee;
+          changed = true;
+        }
+        if (typeof data.platformEarnings === 'number') {
+          state.platformEarnings = data.platformEarnings;
+          changed = true;
+        }
+        if (Array.isArray(data.orders)) {
+          state.orders = data.orders;
+          changed = true;
+        }
+        if (changed) {
+          saveLocalState();
+          checkNewPendingOrdersAlert();
+          if (!isUserActivelyTyping()) {
+            render();
+          }
+          if (!silent) showToast('تمت المزامنة مع Firebase');
+        } else {
+          updateSyncBadge();
+          if (!silent) showToast('تم التحديث من Firebase');
+        }
+      } catch (err) {
+        fbConnected = false;
+        updateSyncBadge();
+      }
+    }
+
+    function setupFirebasePolling() {
+      clearInterval(fbPollTimer);
+      if (state.firebase.enabled && cleanDbUrl(state.firebase.databaseURL)) {
+        pullFromFirebase(true);
+        fbPollTimer = setInterval(() => pullFromFirebase(true), 4000);
+      } else {
+        fbConnected = false;
+        updateSyncBadge();
+      }
+    }
+
+    async function commitState(toastMsg) {
+      saveLocalState();
+      if (!isUserActivelyTyping()) {
+        render();
+      }
+      if (toastMsg) showToast(toastMsg);
+      await pushToFirebase();
+    }
+
+    function updateSyncBadge() {
+      const el = document.getElementById('syncBadge');
+      if (!el) return;
+      if (state.firebase.enabled && cleanDbUrl(state.firebase.databaseURL)) {
+        el.className = 'sync-pill live';
+        el.innerHTML = `<span class="dot"></span> ${fbConnected ? 'Firebase متصل' : 'مزامنة Firebase نشطة'}`;
+      } else {
+        el.className = 'sync-pill';
+        el.innerHTML = `<span class="dot"></span> حفظ محلي`;
+      }
+    }
+
+    function getActiveUserRecord() {
+      if (!state.currentUser) return null;
+      if (state.currentUser.role === 'admin') {
+        return {
+          id: 'admin_session',
+          name: 'المدير — طيار',
+          phone: 'الإدارة',
+          address: 'البرمبل',
+          role: 'admin',
+          approved: true,
+          online: true,
+          balance: 0,
+          pendingTopup: 0,
+          platformDue: 0,
+          transactions: []
+        };
+      }
+      return state.users.find(
+        u => u.phone === state.currentUser.phone && u.role === state.currentUser.role
+      ) || null;
+    }
+
+    function renderHeader() {
+      const el = document.getElementById('headerActions');
+      const user = getActiveUserRecord();
+      let html = `<span id="syncBadge" class="sync-pill"><span class="dot"></span> حفظ محلي</span>`;
+
+      if (user) {
+        const roleLabel =
+          user.role === 'admin'
+            ? 'مدير النظام'
+            : user.role === 'rider'
+            ? 'دليفري'
+            : 'عميل';
+        html += `<span class="user-chip">${escapeHtml(user.name)} (${roleLabel})</span>`;
+        html += `<button class="btn btn-outline btn-sm" onclick="logout()">خروج</button>`;
+      }
+      el.innerHTML = html;
+      updateSyncBadge();
+    }
+
+    function logout() {
+      state.currentUser = null;
+      cart = {};
+      saveLocalState();
+      render();
+      showToast('تم تسجيل الخروج');
+    }
+
+    function handleRoleRegister(selectedRole) {
+      const name = (document.getElementById('regName')?.value || '').trim();
+      const phone = (document.getElementById('regPhone')?.value || '').trim();
+      const address = (document.getElementById('regAddress')?.value || '').trim();
+
+      if (!name || !phone || !address) {
+        showToast('الاسم ورقم التليفون والعنوان إجباريين');
+        return;
+      }
+
+      const existing = state.users.find(u => u.phone === phone && u.role === selectedRole);
+      if (existing) {
+        existing.name = name;
+        existing.address = address;
+        existing.balance = Number(existing.balance || 0);
+        existing.pendingTopup = Number(existing.pendingTopup || 0);
+        existing.platformDue = Number(existing.platformDue || 0);
+        existing.transactions = Array.isArray(existing.transactions) ? existing.transactions : [];
+      } else {
+        state.users.push({
+          id: 'u_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+          name,
+          phone,
+          address,
+          role: selectedRole,
+          approved: selectedRole === 'customer',
+          online: selectedRole === 'customer',
+          balance: 0,
+          pendingTopup: 0,
+          platformDue: 0,
+          transactions: [],
+          createdAt: new Date().toLocaleString('ar-EG')
+        });
+      }
+
+      state.currentUser = { phone, role: selectedRole };
+      commitState(
+        selectedRole === 'rider'
+          ? 'تم إرسال طلب حساب الدليفري بانتظار موافقة الإدارة'
+          : 'أهلاً بك في طيار'
+      );
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const codeInput = document.getElementById('adminCodeInput');
+      const entered = normalizeCode(codeInput.value);
+      if (entered !== ADMIN_CODE_CLEAN) {
+        showToast('كود الإدارة غير صحيح');
+        return;
+      }
+      state.currentUser = { phone: 'admin', role: 'admin' };
+      adminTab = 'riders';
+      commitState('تم الدخول إلى لوحة الإدارة');
+    }
+
+    function renderAuthView(app) {
+      const savedName = localStorage.getItem('tayyar_draft_name') || '';
+      const savedPhone = localStorage.getItem('tayyar_draft_phone') || '';
+      const savedAddress = localStorage.getItem('tayyar_draft_address') || '';
+
+      app.innerHTML = `
+        <div class="auth-wrapper">
+          <div class="card">
+            <div class="auth-heading">
+              <h1>تسجيل الدخول إلى طيار</h1>
+              <p>اكتب الاسم ورقم التليفون والمكان ثم اختر نوع الحساب</p>
+            </div>
+
+            <div class="form-group">
+              <label for="regName">الاسم *</label>
+              <input id="regName" class="form-control" type="text" required placeholder="مثال: محمود نبيل" value="${escapeAttr(savedName)}" oninput="saveDraft()" />
+            </div>
+
+            <div class="form-group">
+              <label for="regPhone">رقم التليفون *</label>
+              <input id="regPhone" class="form-control" type="tel" required placeholder="مثال: 01012345678" value="${escapeAttr(savedPhone)}" oninput="saveDraft()" />
+            </div>
+
+            <div class="form-group">
+              <label for="regAddress">المكان / العنوان *</label>
+              <textarea id="regAddress" class="form-control" required placeholder="اكتب المكان والمنطقة في البرمبل..." oninput="saveDraft()">${escapeHtml(savedAddress)}</textarea>
+            </div>
+
+            <div class="role-buttons">
+              <button type="button" class="role-btn role-btn-customer" onclick="handleRoleRegister('customer')">
+                حساب عميل
+              </button>
+              <button type="button" class="role-btn role-btn-rider" onclick="handleRoleRegister('rider')">
+                حساب دليفري
+              </button>
+            </div>
+
+            <form class="admin-box" onsubmit="handleAdminLogin(event)">
+              <label class="admin-box-label" for="adminCodeInput">دخول الإدارة</label>
+              <div class="admin-row">
+                <input id="adminCodeInput" class="form-control" type="text" placeholder="كود الإدارة" autocomplete="off" />
+                <button type="submit" class="btn btn-outline btn-sm">دخول</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveDraft() {
+      const n = document.getElementById('regName')?.value || '';
+      const p = document.getElementById('regPhone')?.value || '';
+      const a = document.getElementById('regAddress')?.value || '';
+      localStorage.setItem('tayyar_draft_name', n);
+      localStorage.setItem('tayyar_draft_phone', p);
+      localStorage.setItem('tayyar_draft_address', a);
+    }
+
+    function saveOrderDraftNotes() {
+      const notesEl = document.getElementById('orderNotes');
+      if (notesEl) {
+        localStorage.setItem('tayyar_draft_order_notes', notesEl.value);
+      }
+    }
+
+    function settleRiderPlatformDue(riderPhone) {
+      const riderRec = state.users.find(u => u.phone === riderPhone && u.role === 'rider');
+      if (!riderRec) return;
+      const due = Number(riderRec.platformDue || 0);
+      const bal = Number(riderRec.balance || 0);
+      if (due <= 0) {
+        showToast('لا توجد مستحقات معلقة عليك');
+        return;
+      }
+      if (bal <= 0) {
+        showToast(`رصيد محفظتك 0 — حوّل ${formatMoney(due)} أو اشحن محفظتك أولاً`);
+        return;
+      }
+      const paid = Math.min(bal, due);
+      riderRec.balance = bal - paid;
+      riderRec.platformDue = due - paid;
+      state.platformEarnings = Number(state.platformEarnings || 0) + paid;
+      addWalletTransaction(riderRec, -paid, `خصم مستحقات المنصة (${formatMoney(paid)})`);
+      commitState(
+        riderRec.platformDue > 0
+          ? `تم خصم ${formatMoney(paid)} وتبقّى ${formatMoney(riderRec.platformDue)} مستحقات للمنصة`
+          : `تم خصم وتسوية كامل المستحقات (${formatMoney(paid)}) للمنصة`
+      );
+    }
+
+    function reportTransferToWallet(user) {
+      const input = document.getElementById('walletTransferInput');
+      const amt = Number(input ? input.value : 0);
+      if (isNaN(amt) || amt <= 0) {
+        showToast('اكتب المبلغ الذي حوّلته على ماي أورنج');
+        return;
+      }
+      const target = state.users.find(u => u.phone === user.phone && u.role === user.role);
+      if (!target) return;
+      target.pendingTopup = amt;
+      addWalletTransaction(target, 0, `إبلاغ بتحويل ${formatMoney(amt)} على أورنج كاش (بانتظار الإدارة)`);
+      if (input) input.value = '';
+      commitState(`تم إرسال بلاغ تحويل ${formatMoney(amt)} للإدارة`);
+    }
+
+    function renderUserWalletCard(user) {
+      const balance = Number(user.balance || 0);
+      const pendingTopup = Number(user.pendingTopup || 0);
+      const platformDue = Number(user.platformDue || 0);
+      const txs = Array.isArray(user.transactions) ? user.transactions.slice(0, 6) : [];
+      return `
+        <div class="wallet-box">
+          <div class="wallet-top">
+            <div>
+              <strong>محفظتي</strong>
+              <div style="font-size:12px; color:var(--muted);">رقمك: ${escapeHtml(user.phone)}</div>
+            </div>
+            <span class="wallet-balance">${formatMoney(balance)}</span>
+          </div>
+          ${user.role === 'rider' && platformDue > 0 ? `
+            <div class="due-alert">
+              <span>⚠️ عليك مستحقات دفع للمنصة: <strong>${formatMoney(platformDue)}</strong></span>
+              <button type="button" class="btn btn-primary btn-sm" onclick="settleRiderPlatformDue('${escapeAttr(user.phone)}')">خصم من المحفظة الآن</button>
+            </div>
+          ` : ''}
+          <div class="orange-note">
+            <span>حوّل على ماي أورنج: <strong>${ORANGE_WALLET_PHONE}</strong></span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="copyOrangeNumber()">نسخ الرقم</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input id="walletTransferInput" class="form-control" style="flex:1 1 150px; padding:7px 10px; font-size:12px;" type="number" min="1" placeholder="المبلغ المحوّل (ج.م)" />
+            <button type="button" class="btn btn-green btn-sm" onclick="reportTransferToWallet(getActiveUserRecord())">إبلاغ بالتحويل</button>
+          </div>
+          ${pendingTopup > 0 ? `<div style="font-size:12px; color:var(--amber); font-weight:700; margin-top:6px;">⏳ بانتظار إضافة الإدارة: ${formatMoney(pendingTopup)}</div>` : ''}
+          ${txs.length ? `
+            <div class="wallet-tx-list">
+              ${txs.map(tx => `
+                <div class="wallet-tx-item">
+                  <span>${escapeHtml(tx.title)} <span style="color:var(--muted); font-size:10px;">(${escapeHtml(tx.time)})</span></span>
+                  <strong style="color:${Number(tx.delta) >= 0 ? 'var(--green)' : 'var(--primary)'};">
+                    ${Number(tx.delta) > 0 ? '+' + formatMoney(tx.delta) : Number(tx.delta) < 0 ? formatMoney(tx.delta) : ''}
+                  </strong>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function selectWalletUser(phone, pendingTopup) {
+      const phoneEl = document.getElementById('walletTargetPhone');
+      const amtEl = document.getElementById('walletAddAmount');
+      if (phoneEl) phoneEl.value = phone;
+      if (amtEl && Number(pendingTopup) > 0) amtEl.value = Number(pendingTopup);
+    }
+
+    function addBalanceToUser() {
+      const phone = (document.getElementById('walletTargetPhone')?.value || '').trim();
+      const amount = Number(document.getElementById('walletAddAmount')?.value || 0);
+      if (!phone || isNaN(amount) || amount <= 0) {
+        showToast('اختر أو اكتب رقم المستخدم ومبلغاً صحيحاً');
+        return;
+      }
+      const target = state.users.find(u => u.phone === phone && u.role !== 'admin');
+      if (!target) {
+        showToast('لم يتم العثور على مستخدم بهذا الرقم');
+        return;
+      }
+      target.balance = Number(target.balance || 0) + amount;
+      target.pendingTopup = 0;
+      addWalletTransaction(target, amount, 'إضافة رصيد من الإدارة (أورنج كاش)');
+
+      // لو دليفري وعليه مستحقات للمنصة، نخصم تلقائياً من الرصيد المضاف حسب المتاح
+      let autoDeducted = 0;
+      if (target.role === 'rider' && Number(target.platformDue || 0) > 0) {
+        const due = Number(target.platformDue || 0);
+        autoDeducted = Math.min(Number(target.balance || 0), due);
+        if (autoDeducted > 0) {
+          target.balance = Number(target.balance || 0) - autoDeducted;
+          target.platformDue = due - autoDeducted;
+          state.platformEarnings = Number(state.platformEarnings || 0) + autoDeducted;
+          addWalletTransaction(target, -autoDeducted, `خصم تلقائي لمستحقات المنصة (${formatMoney(autoDeducted)})`);
+        }
+      }
+
+      commitState(
+        autoDeducted > 0
+          ? `تم إضافة ${formatMoney(amount)} وخصم ${formatMoney(autoDeducted)} لمستحقات المنصة`
+          : `تم إضافة ${formatMoney(amount)} إلى محفظة ${target.name}`
+      );
+    }
+
+    function renderPendingRiderView(app, rider) {
+      app.innerHTML = `
+        <div class="auth-wrapper">
+          <div class="card">
+            <div class="status-banner">
+              <h2>حساب الدليفري قيد المراجعة والموافقة</h2>
+              <p>تم تسجيل بياناتك بنجاح، ولا يمكن استلام الطلبات أو فتح شاشة الكابتن قبل موافقة المدير أولاً.</p>
+            </div>
+
+            ${renderUserWalletCard(rider)}
+
+            <div class="info-grid">
+              <div class="info-box"><span>الاسم</span><strong>${escapeHtml(rider.name)}</strong></div>
+              <div class="info-box"><span>رقم التليفون</span><strong>${escapeHtml(rider.phone)}</strong></div>
+              <div class="info-box"><span>المكان</span><strong>${escapeHtml(rider.address)}</strong></div>
+              <div class="info-box"><span>الحالة</span><strong>بانتظار الموافقة</strong></div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="pullFromFirebase(false)">تحديث حالة الموافقة</button>
+              <button class="btn btn-outline" onclick="logout()">تغيير الحساب</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function addToCart(itemId) {
+      cart[itemId] = (cart[itemId] || 0) + 1;
+      render();
+      showToast('تمت الإضافة إلى السلة');
+    }
+
+    function changeQty(itemId, delta) {
+      const next = (cart[itemId] || 0) + delta;
+      if (next <= 0) delete cart[itemId];
+      else cart[itemId] = next;
+      render();
+    }
+
+    function submitOrder(customer) {
+      const items = Object.entries(cart)
+        .map(([id, qty]) => {
+          const item = state.menu.find(m => m.id === id);
+          if (!item || qty <= 0) return null;
+          return { id: item.id, name: item.name, price: item.price, qty };
+        })
+        .filter(Boolean);
+
+      if (!items.length) {
+        showToast('اختر صنفاً واحداً على الأقل أولاً');
+        return;
+      }
+
+      const notes = (document.getElementById('orderNotes')?.value || '').trim();
+      const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
+      const fee = Number(state.deliveryFee || 0);
+      const total = subtotal + fee;
+
+      const customerRec = state.users.find(u => u.phone === customer.phone && u.role === 'customer');
+      const currentBalance = Number(customerRec?.balance || 0);
+
+      if (paymentMethod === 'wallet') {
+        if (!customerRec || currentBalance < total) {
+          const needed = Math.max(0, total - currentBalance);
+          showToast(`رصيد المحفظة غير كافٍ (ينقصك ${formatMoney(needed)}) — اشحن أو اختر نقدي`);
+          return;
+        }
+        customerRec.balance = currentBalance - total;
+      }
+
+      const orderId = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
+      if (paymentMethod === 'wallet' && customerRec) {
+        addWalletTransaction(customerRec, -total, `دفع قيمة الطلب #${orderId} من المحفظة`);
+      }
+
+      const newOrder = {
+        id: orderId,
+        customerPhone: customer.phone,
+        customerName: customer.name,
+        customerAddress: customer.address,
+        notes,
+        items,
+        subtotal,
+        deliveryFee: fee,
+        total,
+        platformShare: calcPlatformShare(fee),
+        deductedFromRiderWallet: 0,
+        unpaidRiderPlatformDue: 0,
+        paymentMethod: paymentMethod,
+        paidFromWallet: paymentMethod === 'wallet',
+        walletRefunded: false,
+        riderCredited: false,
+        status: 'pending',
+        cancelReason: '',
+        bellRung: false,
+        bellText: '',
+        riderPhone: null,
+        riderName: null,
+        createdAt: new Date().toLocaleString('ar-EG')
+      };
+
+      knownPendingOrderIds.add(newOrder.id);
+      state.orders.unshift(newOrder);
+      cart = {};
+      localStorage.removeItem('tayyar_draft_order_notes');
+      commitState(
+        paymentMethod === 'wallet'
+          ? `تم خصم ${formatMoney(total)} من المحفظة وإرسال الطلب`
+          : 'تم إرسال طلبك بنجاح (دفع نقدي)'
+      );
+    }
+
+    function refundWalletIfPaid(order, reasonText) {
+      if (!order || !order.paidFromWallet || order.walletRefunded) return;
+      const cust = state.users.find(u => u.phone === order.customerPhone && u.role === 'customer');
+      if (cust) {
+        const amt = Number(order.total || 0);
+        cust.balance = Number(cust.balance || 0) + amt;
+        addWalletTransaction(cust, amt, `استرداد قيمة الطلب #${order.id} (${reasonText})`);
+      }
+      order.walletRefunded = true;
+    }
+
+    function customerCancelOrder(orderId) {
+      const o = state.orders.find(ord => ord.id === orderId);
+      if (!o || o.status !== 'pending') {
+        showToast('لا يمكن إلغاء الطلب بعد استلامه');
+        return;
+      }
+      o.status = 'cancelled';
+      o.cancelReason = 'ألغاه العميل';
+      refundWalletIfPaid(o, 'إلغاء بواسطة العميل');
+      commitState(`تم إلغاء الطلب #${orderId}`);
+    }
+
+    function cancelOrderByStaff(orderId, actorLabel) {
+      const o = state.orders.find(ord => ord.id === orderId);
+      if (!o || o.status === 'delivered' || o.status === 'cancelled') return;
+      if (o.status === 'accepted' && o.riderPhone) {
+        rollbackRiderOrderCharges(o, `إلغاء الطلب #${order.id}`);
+      }
+      const reasonInput = document.getElementById(`cancelReason-${orderId}`);
+      const customReason = reasonInput ? reasonInput.value.trim() : '';
+      o.status = 'cancelled';
+      o.cancelReason = customReason || `ألغاه ${actorLabel}`;
+      refundWalletIfPaid(o, `إلغاء بواسطة ${actorLabel}`);
+      commitState(`تم إلغاء الطلب #${orderId}`);
+    }
+
+    function rollbackRiderOrderCharges(order, reasonLabel) {
+      if (!order || !order.riderPhone) return;
+      const riderRec = state.users.find(u => u.phone === order.riderPhone && u.role === 'rider');
+      const deducted = Number(order.deductedFromRiderWallet || 0);
+      const unpaidDue = Number(order.unpaidRiderPlatformDue || 0);
+
+      if (riderRec) {
+        if (deducted > 0) {
+          riderRec.balance = Number(riderRec.balance || 0) + deducted;
+          state.platformEarnings = Math.max(0, Number(state.platformEarnings || 0) - deducted);
+          addWalletTransaction(riderRec, deducted, `استرداد مخصوم المنصة (${reasonLabel})`);
+        }
+        if (unpaidDue > 0) {
+          riderRec.platformDue = Math.max(0, Number(riderRec.platformDue || 0) - unpaidDue);
+        }
+      }
+      order.deductedFromRiderWallet = 0;
+      order.unpaidRiderPlatformDue = 0;
+    }
+
+    function unacceptOrder(orderId) {
+      const o = state.orders.find(ord => ord.id === orderId);
+      if (!o || o.status !== 'accepted') return;
+      rollbackRiderOrderCharges(o, `إلغاء استلام الطلب #${orderId}`);
+      o.status = 'pending';
+      o.riderPhone = null;
+      o.riderName = null;
+      knownPendingOrderIds.add(o.id);
+      commitState(`تم إلغاء الاستلام وإرجاع الطلب #${orderId}`);
+    }
+
+    function setOrderPrice(orderId) {
+      const input = document.getElementById(`priceInput-${orderId}`);
+      const val = Number(input ? input.value : 0);
+      if (isNaN(val) || val <= 0) {
+        showToast('أدخل سعراً صحيحاً أكبر من صفر');
+        return;
+      }
+      const o = state.orders.find(ord => ord.id === orderId);
+      if (!o) return;
+      o.deliveryFee = val;
+      o.total = Number(o.subtotal || 0) + val;
+      o.platformShare = calcPlatformShare(val);
+      commitState(`تم تحديث سعر التوصيل إلى ${formatMoney(val)} وحصة المنصة ${formatMoney(o.platformShare)}`);
+    }
+
+    function ringOrderBell(orderId) {
+      const addonInput = document.getElementById(`bellAddon-${orderId}`);
+      const addonText = addonInput ? addonInput.value.trim() : '';
+      ringBellSound();
+
+      const o = state.orders.find(ord => ord.id === orderId);
+      if (!o) return;
+
+      if (addonText) {
+        o.notes = o.notes ? `${o.notes} | إضافة: ${addonText}` : `إضافة: ${addonText}`;
+        o.bellText = `رن الجرس لإضافة: ${addonText}`;
+      } else {
+        o.bellText = 'رن الجرس لتنبيه الإدارة / الكابتن';
+      }
+      o.bellRung = true;
+
+      if (addonInput) addonInput.value = '';
+      commitState('🔔 تم رن الجرس وإرسال التنبيه');
+    }
+
+    function clearOrderBell(orderId) {
+      const o = state.orders.find(ord => ord.id === orderId);
+      if (!o) return;
+      o.bellRung = false;
+      commitState('تم تأكيد الاطلاع على الجرس');
+    }
+
+    function statusBadge(status) {
+      if (status === 'pending') return `<span class="badge badge-pending">بانتظار دليفري</span>`;
+      if (status === 'accepted') return `<span class="badge badge-active">تم الاستلام / جاري التوصيل</span>`;
+      if (status === 'cancelled') return `<span class="badge badge-cancelled">ملغي</span>`;
+      return `<span class="badge badge-done">تم التوصيل</span>`;
+    }
+
+    function paymentBadge(order) {
+      if (order.paidFromWallet) {
+        return `<span class="badge badge-active">مدفوع بالمحفظة</span>`;
+      }
+      return `<span class="badge badge-pending">دفع نقدي</span>`;
+    }
+
+    function renderCustomerView(app, user) {
+      const cartEntries = Object.entries(cart)
+        .map(([id, qty]) => {
+          const item = state.menu.find(m => m.id === id);
+          return item && qty > 0 ? { ...item, qty } : null;
+        })
+        .filter(Boolean);
+
+      const subtotal = cartEntries.reduce((s, i) => s + i.price * i.qty, 0);
+      const fee = cartEntries.length ? Number(state.deliveryFee || 0) : 0;
+      const total = subtotal + fee;
+      const savedNotes = localStorage.getItem('tayyar_draft_order_notes') || '';
+      const walletBal = Number(user.balance || 0);
+      const hasEnoughWallet = walletBal >= total && total > 0;
+
+      const myOrders = state.orders.filter(o => o.customerPhone === user.phone);
+
+      app.innerHTML = `
+        ${renderUserWalletCard(user)}
+
+        <div class="grid-2">
+          <div>
+            <div class="section-title">
+              <span>المنيو المتاح في البرمبل</span>
+              <span class="badge badge-done">رسوم التوصيل: ${formatMoney(state.deliveryFee)}</span>
+            </div>
+            <div class="menu-grid">
+              ${state.menu.map(item => `
+                <div class="menu-item">
+                  <div>
+                    <span class="menu-cat">${escapeHtml(item.category || 'عام')}</span>
+                    <div class="menu-name">${escapeHtml(item.name)}</div>
+                    <div class="menu-desc">${escapeHtml(item.desc || '')}</div>
+                  </div>
+                  <div class="menu-bottom">
+                    <span class="price">${formatMoney(item.price)}</span>
+                    <button class="btn btn-primary btn-sm" onclick="addToCart('${item.id}')">+ أضف</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div style="margin-top: 24px;">
+              <div class="section-title"><span>طلباتي السابقة والحالية</span></div>
+              ${myOrders.length ? myOrders.map(o => `
+                <div class="order-card">
+                  <div class="order-top">
+                    <strong>طلب #${escapeHtml(o.id)}</strong>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                      ${paymentBadge(o)}
+                      ${statusBadge(o.status)}
+                    </div>
+                  </div>
+                  <div style="font-size:13px; color:var(--muted); margin-bottom:6px;">
+                    ${o.items.map(i => `${escapeHtml(i.name)} × ${i.qty}`).join('، ')}
+                  </div>
+                  ${o.notes ? `<div style="font-size:12px; color:var(--amber); margin-bottom:6px;">ملاحظات وإضافات: ${escapeHtml(o.notes)}</div>` : ''}
+                  ${o.riderName ? `<div style="font-size:12px; color:var(--green); font-weight:700; margin-bottom:4px;">الكابتن: ${escapeHtml(o.riderName)} (${escapeHtml(o.riderPhone)})</div>` : ''}
+                  ${o.cancelReason ? `<div style="font-size:12px; color:var(--primary); font-weight:700; margin-bottom:6px;">سبب الإلغاء: ${escapeHtml(o.cancelReason)}</div>` : ''}
+                  ${o.walletRefunded ? `<div style="font-size:12px; color:var(--green); font-weight:700; margin-bottom:6px;">↩ تم إرجاع مبلغ الطلب إلى محفظتك</div>` : ''}
+                  ${o.bellRung ? `<div class="bell-banner">🔔 ${escapeHtml(o.bellText || 'تم رن الجرس')}</div>` : ''}
+                  ${o.status !== 'cancelled' && o.status !== 'delivered' ? `
+                    <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+                      <input id="bellAddon-${escapeAttr(o.id)}" class="form-control" style="flex:1 1 180px; padding:7px 10px; font-size:12px;" type="text" placeholder="إضافة مع رن الجرس..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); ringOrderBell('${escapeAttr(o.id)}'); }" />
+                      <button type="button" class="btn btn-amber btn-sm" onclick="ringOrderBell('${escapeAttr(o.id)}')">🔔 رن الجرس</button>
+                      ${o.status === 'pending' ? `
+                        <button type="button" class="btn btn-danger-soft btn-sm" onclick="customerCancelOrder('${escapeAttr(o.id)}')">إلغاء الطلب</button>
+                      ` : ''}
+                    </div>
+                  ` : ''}
+                  <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-top:8px;">
+                    <span>الإجمالي: ${formatMoney(o.total)}</span>
+                    <span style="color:var(--muted); font-size:11px;">${escapeHtml(o.createdAt)}</span>
+                  </div>
+                </div>
+              `).join('') : `<div class="empty-msg">لا توجد طلبات حتى الآن.</div>`}
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-title"><span>سلة الطلب</span></div>
+            <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+              التوصيل إلى: <strong>${escapeHtml(user.address)}</strong>
+            </div>
+            ${cartEntries.length ? cartEntries.map(c => `
+              <div class="cart-row">
+                <div>
+                  <strong>${escapeHtml(c.name)}</strong>
+                  <div style="font-size:12px; color:var(--muted);">${formatMoney(c.price * c.qty)}</div>
+                </div>
+                <div class="qty-box">
+                  <button class="qty-btn" onclick="changeQty('${c.id}', -1)">-</button>
+                  <span>${c.qty}</span>
+                  <button class="qty-btn" onclick="changeQty('${c.id}', 1)">+</button>
+                </div>
+              </div>
+            `).join('') : `<div class="empty-msg">السلة فارغة — اختر أصنافاً من المنيو.</div>`}
+
+            <div class="form-group" style="margin-top:12px;">
+              <label for="orderNotes">ملاحظات أو إضافات (اختياري)</label>
+              <input id="orderNotes" class="form-control" type="text" placeholder="مثال: رن الجرس أو اتصل عند الوصول" value="${escapeAttr(savedNotes)}" oninput="saveOrderDraftNotes()" />
+            </div>
+
+            <div class="pay-method-box">
+              <div style="font-size:12px; font-weight:800;">طريقة الدفع:</div>
+              <div class="pay-method-options">
+                <button type="button" class="pay-option-btn ${paymentMethod === 'wallet' ? 'active' : ''}" onclick="setPaymentMethod('wallet')">
+                  دفع بالمحفظة (${formatMoney(walletBal)})
+                </button>
+                <button type="button" class="pay-option-btn ${paymentMethod === 'cash' ? 'active' : ''}" onclick="setPaymentMethod('cash')">
+                  دفع نقدي
+                </button>
+              </div>
+              ${paymentMethod === 'wallet' && total > 0 && !hasEnoughWallet ? `
+                <div style="font-size:11px; color:var(--primary); font-weight:700; margin-top:6px;">
+                  رصيد المحفظة أقل من الإجمالي بـ ${formatMoney(total - walletBal)}
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="summary-line"><span>المجموع الفرعي</span><strong>${formatMoney(subtotal)}</strong></div>
+            <div class="summary-line"><span>رسوم التوصيل</span><strong>${formatMoney(fee)}</strong></div>
+            <div class="summary-total"><span>الإجمالي النهائي</span><span>${formatMoney(total)}</span></div>
+
+            <button class="btn btn-primary" style="width:100%; margin-top:14px;" onclick="submitOrder(getActiveUserRecord())">
+              ${paymentMethod === 'wallet' ? `دفع ${formatMoney(total)} من المحفظة وإرسال الطلب` : 'تأكيد وإرسال الطلب (نقدي)'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleRiderOnline(riderPhone) {
+      const r = state.users.find(u => u.phone === riderPhone && u.role === 'rider');
+      if (!r) return;
+      r.online = !r.online;
+      commitState(r.online ? 'أنت الآن متاح لاستقبال الطلبات' : 'تم إيقاف استقبال الطلبات مؤقتاً');
+    }
+
+    function acceptOrder(orderId, rider) {
+      const o = state.orders.find(ord => ord.id === orderId);
+      const riderRec = state.users.find(u => u.phone === rider.phone && u.role === 'rider');
+      if (!o || o.status !== 'pending' || !riderRec) return;
+
+      const fee = Number(o.deliveryFee || 0);
+      const platformShare = calcPlatformShare(fee);
+      const currentBal = Number(riderRec.balance || 0);
+
+      const deductedNow = Math.min(currentBal, platformShare);
+      const unpaidDueNow = Math.max(0, platformShare - deductedNow);
+
+      riderRec.balance = currentBal - deductedNow;
+      riderRec.platformDue = Number(riderRec.platformDue || 0) + unpaidDueNow;
+      state.platformEarnings = Number(state.platformEarnings || 0) + deductedNow;
+
+      if (deductedNow > 0) {
+        addWalletTransaction(riderRec, -deductedNow, `خصم حصة المنصة (الثلث) لطلب #${orderId}`);
+      }
+
+      o.status = 'accepted';
+      o.riderPhone = riderRec.phone;
+      o.riderName = riderRec.name;
+      o.platformShare = platformShare;
+      o.deductedFromRiderWallet = deductedNow;
+      o.unpaidRiderPlatformDue = unpaidDueNow;
+
+      knownPendingOrderIds.delete(o.id);
+
+      if (unpaidDueNow > 0) {
+        commitState(`تم استلام الطلب #${orderId} — عليك مستحقات دفع للمنصة ${formatMoney(unpaidDueNow)}`);
+      } else {
+        commitState(`تم استلام الطلب #${orderId} وخصم ${formatMoney(deductedNow)} للمنصة من محفظتك`);
+      }
+    }
+
+    function completeOrder(orderId) {
+      const o = state.orders.find(ord => ord.id === orderId);
+      if (!o) return;
+      o.status = 'delivered';
+      commitState(`تم تسليم الطلب #${orderId}`);
+    }
+
+    function renderRiderView(app, rider) {
+      const availableOrders = state.orders.filter(o => o.status === 'pending');
+      const myActiveOrders = state.orders.filter(o => o.riderPhone === rider.phone && o.status === 'accepted');
+      const myCompletedOrders = state.orders.filter(o => o.riderPhone === rider.phone && o.status === 'delivered');
+
+      app.innerHTML = `
+        <div class="card" style="margin-bottom:18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+            <div>
+              <h2 style="font-size:20px; font-weight:800;">لوحة الكابتن — ${escapeHtml(rider.name)}</h2>
+              <div style="font-size:13px; color:var(--muted);">هاتف: ${escapeHtml(rider.phone)} • العنوان: ${escapeHtml(rider.address)} • مستحقات المنصة: <strong style="color:var(--primary);">${formatMoney(rider.platformDue || 0)}</strong></div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" onclick="ringBellSound()">🔔 اختبار المنبه</button>
+              <button class="btn ${rider.online ? 'btn-green' : 'btn-outline'}" onclick="toggleRiderOnline('${rider.phone}')">
+                ${rider.online ? 'متاح للعمل الآن (اضغط للإيقاف)' : 'غير متاح حالياً (اضغط للتفعيل)'}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        ${renderUserWalletCard(rider)}
+
+        <div class="grid-2">
+          <div>
+            <div class="section-title"><span>طلبات متاحة للاستلام (${availableOrders.length})</span></div>
+            ${!rider.online ? `<div class="empty-msg">فعّل حالة "متاح للعمل الآن" لاستلام الطلبات الجديدة.</div>` : ''}
+            ${availableOrders.length ? availableOrders.map(o => {
+              const share = calcPlatformShare(o.deliveryFee);
+              return `
+                <div class="order-card">
+                  <div class="order-top">
+                    <strong>طلب #${escapeHtml(o.id)}</strong>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                      ${paymentBadge(o)}
+                      ${statusBadge(o.status)}
+                    </div>
+                  </div>
+                  <div style="font-size:13px; margin-bottom:4px;"><strong>العميل:</strong> ${escapeHtml(o.customerName)} (${escapeHtml(o.customerPhone)})</div>
+                  <div style="font-size:13px; margin-bottom:6px;"><strong>العنوان:</strong> ${escapeHtml(o.customerAddress)}</div>
+                  <div style="font-size:13px; color:var(--muted); margin-bottom:8px;">
+                    ${o.items.map(i => `${escapeHtml(i.name)} × ${i.qty}`).join('، ')}
+                  </div>
+                  <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">
+                    رسوم التوصيل: <strong>${formatMoney(o.deliveryFee)}</strong> • حصة المنصة (الثلث): <strong style="color:var(--primary);">${formatMoney(share)}</strong>
+                  </div>
+                  ${o.notes ? `<div style="font-size:12px; color:var(--amber); margin-bottom:8px;">ملاحظات: ${escapeHtml(o.notes)}</div>` : ''}
+                  ${o.bellRung ? `<div class="bell-banner">🔔 ${escapeHtml(o.bellText || 'تم رن الجرس')}</div>` : ''}
+
+                  <div class="order-control-row">
+                    <input id="priceInput-${escapeAttr(o.id)}" class="form-control" style="width:130px; padding:6px 9px; font-size:12px;" type="number" min="1" placeholder="سعر التوصيل" value="${Number(o.deliveryFee || 0)}" />
+                    <button class="btn btn-outline btn-sm" onclick="setOrderPrice('${escapeAttr(o.id)}')">تحديد السعر</button>
+                    <button class="btn btn-green btn-sm" ${rider.online ? '' : 'disabled'} onclick="acceptOrder('${escapeAttr(o.id)}', getActiveUserRecord())">
+                      استلام الطلب
+                    </button>
+                  </div>
+
+                  <div class="order-control-row">
+                    <input id="cancelReason-${escapeAttr(o.id)}" class="form-control" style="flex:1 1 160px; padding:6px 9px; font-size:12px;" type="text" placeholder="سبب الإلغاء (اختياري)" />
+                    <button class="btn btn-danger-soft btn-sm" onclick="cancelOrderByStaff('${escapeAttr(o.id)}', 'الدليفري')">إلغاء الطلب</button>
+                  </div>
+
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+                    <strong class="price">الإجمالي: ${formatMoney(o.total)}</strong>
+                  </div>
+                </div>
+              `;
+            }).join('') : `<div class="empty-msg">لا توجد طلبات متاحة حالياً.</div>`}
+          </div>
+
+          <div>
+            <div class="section-title"><span>طلباتي الجارية (${myActiveOrders.length})</span></div>
+            ${myActiveOrders.length ? myActiveOrders.map(o => `
+              <div class="order-card">
+                <div class="order-top">
+                  <strong>طلب #${escapeHtml(o.id)}</strong>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    ${paymentBadge(o)}
+                    ${statusBadge(o.status)}
+                  </div>
+                </div>
+                <div style="font-size:13px; margin-bottom:4px;"><strong>العميل:</strong> ${escapeHtml(o.customerName)} (${escapeHtml(o.customerPhone)})</div>
+                <div style="font-size:13px; margin-bottom:8px;"><strong>العنوان:</strong> ${escapeHtml(o.customerAddress)}</div>
+                <div style="font-size:13px; color:var(--muted); margin-bottom:8px;">
+                  ${o.items.map(i => `${escapeHtml(i.name)} × ${i.qty}`).join('، ')}
+                </div>
+                ${Number(o.deductedFromRiderWallet || 0) > 0 ? `
+                  <div style="font-size:12px; color:var(--green); font-weight:700; margin-bottom:6px;">
+                    ✓ تم خصم ${formatMoney(o.deductedFromRiderWallet)} للمنصة من محفظتك
+                  </div>
+                ` : ''}
+                ${Number(o.unpaidRiderPlatformDue || 0) > 0 ? `
+                  <div class="platform-due-box">
+                    ⚠️ عليك مستحقات دفع للمنصة: ${formatMoney(o.unpaidRiderPlatformDue)} (رصيد محفظتك لم يكفِ للخصم الكامل)
+                  </div>
+                ` : ''}
+                ${o.bellRung ? `<div class="bell-banner">🔔 ${escapeHtml(o.bellText || 'تم رن الجرس')}</div>` : ''}
+
+                <div class="order-control-row">
+                  <input id="priceInput-${escapeAttr(o.id)}" class="form-control" style="width:130px; padding:6px 9px; font-size:12px;" type="number" min="1" placeholder="سعر التوصيل" value="${Number(o.deliveryFee || 0)}" />
+                  <button class="btn btn-outline btn-sm" onclick="setOrderPrice('${escapeAttr(o.id)}')">تحديد السعر</button>
+                  <button class="btn btn-amber btn-sm" onclick="unacceptOrder('${escapeAttr(o.id)}')">↩ إلغاء الاستلام</button>
+                  <button class="btn btn-primary btn-sm" onclick="completeOrder('${escapeAttr(o.id)}')">تم التوصيل</button>
+                </div>
+
+                <div class="order-control-row">
+                  <input id="cancelReason-${escapeAttr(o.id)}" class="form-control" style="flex:1 1 160px; padding:6px 9px; font-size:12px;" type="text" placeholder="سبب الإلغاء (اختياري)" />
+                  <button class="btn btn-danger-soft btn-sm" onclick="cancelOrderByStaff('${escapeAttr(o.id)}', 'الدليفري')">إلغاء الطلب</button>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+                  <strong class="price">${formatMoney(o.total)}</strong>
+                </div>
+              </div>
+            `).join('') : `<div class="empty-msg">لا توجد طلبات قيد التوصيل معك حالياً.</div>`}
+
+            <div style="margin-top:20px;">
+              <div class="section-title"><span>الطلبات المكتملة (${myCompletedOrders.length})</span></div>
+              ${myCompletedOrders.map(o => `
+                <div class="order-card">
+                  <div class="order-top">
+                    <strong>طلب #${escapeHtml(o.id)}</strong>
+                    ${statusBadge(o.status)}
+                  </div>
+                  <div style="font-size:13px;">${escapeHtml(o.customerName)} — ${formatMoney(o.total)}</div>
+                </div>
+              `).join('') || `<div class="empty-msg">لم تكمل أي طلبات بعد.</div>`}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setRiderApproval(userId, approved) {
+      const u = state.users.find(x => x.id === userId);
+      if (!u) return;
+      u.approved = approved;
+      if (!approved) u.online = false;
+      commitState(approved ? `تمت الموافقة على الدليفري ${u.name}` : `تم إيقاف/رفض الدليفري ${u.name}`);
+    }
+
+    function addMenuItem(e) {
+      e.preventDefault();
+      const name = (document.getElementById('newItemName').value || '').trim();
+      const category = (document.getElementById('newItemCat').value || 'أكل جاهز').trim();
+      const price = Number(document.getElementById('newItemPrice').value || 0);
+      const desc = (document.getElementById('newItemDesc').value || '').trim();
+
+      if (!name || price <= 0) {
+        showToast('اكتب اسم الصنف وسعراً صحيحاً');
+        return;
+      }
+
+      state.menu.push({
+        id: 'm_' + Date.now(),
+        name,
+        category,
+        price,
+        desc
+      });
+      commitState('تمت إضافة الصنف إلى المنيو');
+    }
+
+    function updateItemPrice(itemId, newPrice) {
+      const val = Number(newPrice);
+      if (isNaN(val) || val < 0) return;
+      const item = state.menu.find(m => m.id === itemId);
+      if (!item) return;
+      item.price = val;
+      commitState('تم تحديث السعر');
+    }
+
+    function deleteMenuItem(itemId) {
+      state.menu = state.menu.filter(m => m.id !== itemId);
+      commitState('تم حذف الصنف');
+    }
+
+    function saveDeliveryFee() {
+      const fee = Number(document.getElementById('feeInput').value || 0);
+      if (isNaN(fee) || fee < 0) {
+        showToast('أدخل قيمة صحيحة لرسوم التوصيل');
+        return;
+      }
+      state.deliveryFee = fee;
+      commitState('تم تحديث رسوم التوصيل');
+    }
+
+    function saveFirebaseSettings(e) {
+      e.preventDefault();
+      state.firebase = {
+        enabled: document.getElementById('fbEnabled').checked,
+        apiKey: (document.getElementById('fbApiKey').value || '').trim(),
+        databaseURL: (document.getElementById('fbDbUrl').value || '').trim(),
+        projectId: (document.getElementById('fbProjectId').value || '').trim(),
+        nodeName: ((document.getElementById('fbNodeName')?.value || FB_NODE_NAME).trim() || FB_NODE_NAME)
+      };
+      setupFirebasePolling();
+      commitState('تم حفظ إعدادات Firebase');
+    }
+
+    function renderAdminView(app) {
+      const riders = state.users.filter(u => u.role === 'rider');
+      const pendingRiders = riders.filter(u => !u.approved);
+      const customers = state.users.filter(u => u.role === 'customer');
+      const walletUsers = state.users.filter(u => u.role !== 'admin');
+      const totalUnpaidDue = riders.reduce((s, r) => s + Number(r.platformDue || 0), 0);
+
+      app.innerHTML = `
+        <div class="stats-grid">
+          <div class="stat-card"><span>محصّل المنصة (الثلث)</span><strong>${formatMoney(state.platformEarnings || 0)}</strong></div>
+          <div class="stat-card"><span>مستحقات معلقة على الدليفري</span><strong>${formatMoney(totalUnpaidDue)}</strong></div>
+          <div class="stat-card"><span>إجمالي الطلبات</span><strong>${state.orders.length}</strong></div>
+          <div class="stat-card"><span>دليفري بانتظار الموافقة</span><strong>${pendingRiders.length}</strong></div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn ${adminTab === 'riders' ? 'active' : ''}" onclick="switchAdminTab('riders')">
+            طلبات الدليفري (${riders.length})
+          </button>
+          <button class="tab-btn ${adminTab === 'orders' ? 'active' : ''}" onclick="switchAdminTab('orders')">
+            الطلبات (${state.orders.length})
+          </button>
+          <button class="tab-btn ${adminTab === 'wallets' ? 'active' : ''}" onclick="switchAdminTab('wallets')">
+            المحافظ (${walletUsers.length})
+          </button>
+          <button class="tab-btn ${adminTab === 'menu' ? 'active' : ''}" onclick="switchAdminTab('menu')">
+            المنيو والرسوم
+          </button>
+          <button class="tab-btn ${adminTab === 'users' ? 'active' : ''}" onclick="switchAdminTab('users')">
+            العملاء (${customers.length})
+          </button>
+          <button class="tab-btn ${adminTab === 'firebase' ? 'active' : ''}" onclick="switchAdminTab('firebase')">
+            ربط Firebase
+          </button>
+        </div>
+
+        <div class="card" id="adminPanel"></div>
+      `;
+
+      renderAdminTabContent(riders, customers, walletUsers);
+    }
+
+    function switchAdminTab(tab) {
+      adminTab = tab;
+      render();
+    }
+
+    function renderAdminTabContent(riders, customers, walletUsers) {
+      const panel = document.getElementById('adminPanel');
+      if (!panel) return;
+
+      if (adminTab === 'riders') {
+        panel.innerHTML = `
+          <h3 style="font-size:17px; font-weight:800; margin-bottom:12px;">إدارة حسابات الدليفري والموافقات</h3>
+          ${riders.length ? riders.map(r => `
+            <div class="order-card">
+              <div class="order-top">
+                <div>
+                  <strong>${escapeHtml(r.name)}</strong>
+                  <div style="font-size:12px; color:var(--muted);">
+                    هاتف: ${escapeHtml(r.phone)} • العنوان: ${escapeHtml(r.address)} • المحفظة: ${formatMoney(r.balance || 0)} • مستحق للمنصة: <strong style="color:var(--primary);">${formatMoney(r.platformDue || 0)}</strong>
+                  </div>
+                </div>
+                <span class="badge ${r.approved ? 'badge-active' : 'badge-pending'}">
+                  ${r.approved ? 'معتمد' : 'بانتظار الموافقة'}
+                </span>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+                ${!r.approved ? `
+                  <button class="btn btn-green btn-sm" onclick="setRiderApproval('${r.id}', true)">موافقة على الدليفري</button>
+                ` : `
+                  <button class="btn btn-danger-soft btn-sm" onclick="setRiderApproval('${r.id}', false)">إيقاف الحساب</button>
+                `}
+              </div>
+            </div>
+          `).join('') : `<div class="empty-msg">لا يوجد حسابات دليفري مسجلة بعد.</div>`}
+        `;
+      } else if (adminTab === 'orders') {
+        panel.innerHTML = `
+          <h3 style="font-size:17px; font-weight:800; margin-bottom:12px;">جميع الطلبات</h3>
+          ${state.orders.length ? state.orders.map(o => `
+            <div class="order-card">
+              <div class="order-top">
+                <strong>طلب #${escapeHtml(o.id)}</strong>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  ${paymentBadge(o)}
+                  ${statusBadge(o.status)}
+                </div>
+              </div>
+              <div style="font-size:13px;"><strong>العميل:</strong> ${escapeHtml(o.customerName)} (${escapeHtml(o.customerPhone)}) — ${escapeHtml(o.customerAddress)}</div>
+              <div style="font-size:13px; color:var(--muted); margin:4px 0;">
+                ${o.items.map(i => `${escapeHtml(i.name)} × ${i.qty}`).join('، ')}
+              </div>
+              <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">
+                رسوم التوصيل: ${formatMoney(o.deliveryFee)} • حصة المنصة (الثلث): <strong>${formatMoney(o.platformShare || calcPlatformShare(o.deliveryFee))}</strong>
+                ${Number(o.deductedFromRiderWallet || 0) > 0 ? ` • مخصوم من الدليفري: <strong style="color:var(--green);">${formatMoney(o.deductedFromRiderWallet)}</strong>` : ''}
+                ${Number(o.unpaidRiderPlatformDue || 0) > 0 ? ` • مستحق معلق عليه: <strong style="color:var(--primary);">${formatMoney(o.unpaidRiderPlatformDue)}</strong>` : ''}
+              </div>
+              ${o.notes ? `<div style="font-size:12px; color:var(--amber); margin-bottom:4px;">ملاحظات: ${escapeHtml(o.notes)}</div>` : ''}
+              ${o.cancelReason ? `<div style="font-size:12px; color:var(--primary); font-weight:700; margin-bottom:4px;">سبب الإلغاء: ${escapeHtml(o.cancelReason)}</div>` : ''}
+              ${o.bellRung ? `
+                <div class="bell-banner">
+                  🔔 ${escapeHtml(o.bellText || 'تم رن الجرس')}
+                  <button type="button" class="btn btn-outline btn-sm" style="margin-right:8px;" onclick="clearOrderBell('${escapeAttr(o.id)}')">تم الاطلاع</button>
+                </div>
+              ` : ''}
+              ${o.status !== 'cancelled' && o.status !== 'delivered' ? `
+                <div class="order-control-row">
+                  <input id="priceInput-${escapeAttr(o.id)}" class="form-control" style="width:130px; padding:6px 9px; font-size:12px;" type="number" min="1" placeholder="سعر التوصيل" value="${Number(o.deliveryFee || 0)}" />
+                  <button class="btn btn-outline btn-sm" onclick="setOrderPrice('${escapeAttr(o.id)}')">تحديد السعر</button>
+                  ${o.status === 'accepted' ? `
+                    <button class="btn btn-amber btn-sm" onclick="unacceptOrder('${escapeAttr(o.id)}')">↩ إلغاء الاستلام</button>
+                  ` : ''}
+                  <input id="cancelReason-${escapeAttr(o.id)}" class="form-control" style="flex:1 1 150px; padding:6px 9px; font-size:12px;" type="text" placeholder="سبب الإلغاء" />
+                  <button class="btn btn-danger-soft btn-sm" onclick="cancelOrderByStaff('${escapeAttr(o.id)}', 'الإدارة')">إلغاء الطلب</button>
+                </div>
+              ` : ''}
+              <div style="font-size:13px; font-weight:700; margin-top:6px;">
+                الإجمالي: ${formatMoney(o.total)} ${o.riderName ? `• الدليفري: ${escapeHtml(o.riderName)}` : ''}
+              </div>
+            </div>
+          `).join('') : `<div class="empty-msg">لا توجد طلبات حتى الآن.</div>`}
+        `;
+      } else if (adminTab === 'wallets') {
+        panel.innerHTML = `
+          <h3 style="font-size:17px; font-weight:800; margin-bottom:6px;">محافظ المستخدمين وإضافة الرصيد</h3>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+            رقم ماي أورنج المستقبِل: <strong>${ORANGE_WALLET_PHONE}</strong> — اضغط على أي شخص لاختيار رقمه وإضافة الرصيد بعد وصول التحويل.
+          </p>
+
+          <div class="order-control-row" style="margin-bottom:16px;">
+            <input id="walletTargetPhone" class="form-control" style="flex:1 1 160px;" type="text" placeholder="رقم التليفون" />
+            <input id="walletAddAmount" class="form-control" style="width:140px;" type="number" min="1" placeholder="المبلغ (ج.م)" />
+            <button type="button" class="btn btn-green" onclick="addBalanceToUser()">إضافة رصيد</button>
+          </div>
+
+          ${walletUsers.length ? walletUsers.map(u => `
+            <div class="wallet-user-row" onclick="selectWalletUser('${escapeAttr(u.phone)}', ${Number(u.pendingTopup || 0)})">
+              <div>
+                <strong>${escapeHtml(u.name)}</strong>
+                <span class="badge badge-done" style="margin-right:6px;">${u.role === 'rider' ? 'دليفري' : 'عميل'}</span>
+                <div style="font-size:12px; color:var(--muted);">رقم: ${escapeHtml(u.phone)}</div>
+                ${Number(u.platformDue || 0) > 0 ? `<div style="font-size:12px; color:var(--primary); font-weight:700;">⚠️ مستحق للمنصة: ${formatMoney(u.platformDue)}</div>` : ''}
+                ${Number(u.pendingTopup || 0) > 0 ? `<div style="font-size:12px; color:var(--amber); font-weight:700;">أبلغ بتحويل: ${formatMoney(u.pendingTopup)}</div>` : ''}
+              </div>
+              <span class="wallet-balance">${formatMoney(u.balance || 0)}</span>
+            </div>
+          `).join('') : `<div class="empty-msg">لا يوجد مستخدمون مسجلون بعد.</div>`}
+        `;
+      } else if (adminTab === 'menu') {
+        panel.innerHTML = `
+          <h3 style="font-size:17px; font-weight:800; margin-bottom:12px;">رسوم التوصيل</h3>
+          <div style="display:flex; gap:10px; align-items:center; margin-bottom:20px; flex-wrap:wrap;">
+            <input id="feeInput" class="form-control" style="max-width:200px;" type="number" min="0" value="${Number(state.deliveryFee || 0)}" />
+            <button class="btn btn-primary btn-sm" onclick="saveDeliveryFee()">حفظ الرسوم</button>
+          </div>
+
+          <h3 style="font-size:17px; font-weight:800; margin-bottom:10px;">إضافة صنف جديد</h3>
+          <form onsubmit="addMenuItem(event)" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:10px; margin-bottom:20px;">
+            <input id="newItemName" class="form-control" type="text" placeholder="اسم الصنف" required />
+            <input id="newItemCat" class="form-control" type="text" placeholder="القسم (مثال: أكل جاهز)" />
+            <input id="newItemPrice" class="form-control" type="number" min="1" placeholder="السعر بالجنيه" required />
+            <input id="newItemDesc" class="form-control" type="text" placeholder="وصف مختصر" />
+            <button type="submit" class="btn btn-green">إضافة صنف</button>
+          </form>
+
+          <h3 style="font-size:17px; font-weight:800; margin-bottom:10px;">تعديل الأسعار الحالية</h3>
+          ${state.menu.map(item => `
+            <div class="cart-row">
+              <div>
+                <strong>${escapeHtml(item.name)}</strong>
+                <span style="font-size:12px; color:var(--muted);"> (${escapeHtml(item.category || 'عام')})</span>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <input class="form-control" style="width:105px; padding:5px 8px;" type="number" min="0" value="${item.price}" onchange="updateItemPrice('${item.id}', this.value)" />
+                <button class="btn btn-danger-soft btn-sm" onclick="deleteMenuItem('${item.id}')">حذف</button>
+              </div>
+            </div>
+          `).join('')}
+        `;
+      } else if (adminTab === 'users') {
+        panel.innerHTML = `
+          <h3 style="font-size:17px; font-weight:800; margin-bottom:12px;">العملاء المسجلون</h3>
+          ${customers.length ? customers.map(c => `
+            <div class="order-card">
+              <strong>${escapeHtml(c.name)}</strong>
+              <div style="font-size:12px; color:var(--muted);">هاتف: ${escapeHtml(c.phone)} • العنوان: ${escapeHtml(c.address)} • المحفظة: ${formatMoney(c.balance || 0)}</div>
+            </div>
+          `).join('') : `<div class="empty-msg">لا يوجد عملاء مسجلون بعد.</div>`}
+        `;
+      } else if (adminTab === 'firebase') {
+        panel.innerHTML = `
+          <h3 style="font-size:17px; font-weight:800; margin-bottom:6px;">إعدادات Firebase Realtime Database</h3>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
+            فعّل المزامنة وأدخل بيانات المشروع لكي يظهر أي طلب أو موافقة أو تعديل أسعار على كل الأجهزة في نفس الوقت.
+          </p>
+          <form onsubmit="saveFirebaseSettings(event)">
+            <div class="form-group">
+              <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer;">
+                <input id="fbEnabled" type="checkbox" ${state.firebase.enabled ? 'checked' : ''} />
+                <span>تفعيل المزامنة السحابية عبر Firebase</span>
+              </label>
+            </div>
+            <div class="form-group">
+              <label for="fbDbUrl">رابط قاعدة البيانات (databaseURL)</label>
+              <input id="fbDbUrl" class="form-control" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com" value="${escapeAttr(state.firebase.databaseURL)}" />
+            </div>
+            <div class="form-group">
+              <label for="fbNodeName">اسم المسار داخل قاعدة البيانات (Node)</label>
+              <input id="fbNodeName" class="form-control" type="text" placeholder="tayyar_burumbul" value="${escapeAttr(getNodePath())}" />
+            </div>
+            <div class="form-group">
+              <label for="fbApiKey">API Key</label>
+              <input id="fbApiKey" class="form-control" type="text" placeholder="AIza..." value="${escapeAttr(state.firebase.apiKey)}" />
+            </div>
+            <div class="form-group">
+              <label for="fbProjectId">Project ID</label>
+              <input id="fbProjectId" class="form-control" type="text" placeholder="your-project-id" value="${escapeAttr(state.firebase.projectId)}" />
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary">حفظ الإعدادات</button>
+              <button type="button" class="btn btn-outline" onclick="pullFromFirebase(false)">سحب البيانات الآن</button>
+            </div>
+          </form>
+        `;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, '&#39;');
+    }
+
+    function render() {
+      renderHeader();
+      const app = document.getElementById('app');
+      const user = getActiveUserRecord();
+
+      if (!user) {
+        renderAuthView(app);
+        return;
+      }
+
+      if (user.role === 'admin') {
+        renderAdminView(app);
+      } else if (user.role === 'rider') {
+        if (!user.approved) {
+          renderPendingRiderView(app, user);
+        } else {
+          renderRiderView(app, user);
+        }
+      } else {
+        renderCustomerView(app, user);
+      }
+    }
+
+    setupFirebasePolling();
+    render();
+  </script>
+</body>
+</html>
